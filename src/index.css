@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-midnight: #050505;
+  --color-scoutix-violet: #8A2BE2;
+  --color-digital-cyan: #00FFFF;
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.05);
+
+  --color-status-red: #FF3333;
+  --color-status-green: #33FF33;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  --shadow-status-red: 0 0 8px #FF3333;
+  --shadow-status-green: 0 0 8px #33FF33;
+  --shadow-pill: 0 0 20px rgba(0,0,0,0.5);
+  --shadow-violet: 0 0 15px rgba(138,43,226,0.5);
+}
+
+@layer base {
+  body {
+    @apply bg-midnight text-[#e0e0e0] font-sans antialiased tracking-wide;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass backdrop-blur-[15px] border border-glass-border;
+  }
+  .wide-kerning {
+    @apply tracking-[0.1em];
+  }
+  .status-red {
+    @apply text-status-red shadow-status-red;
+  }
+  .status-green {
+    @apply text-status-green shadow-status-green;
+  }
+}
+
+.scanline {
+  width: 100%;
+  height: 100px;
+  z-index: 100;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 255, 255, 0.05) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  opacity: 0.1;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
